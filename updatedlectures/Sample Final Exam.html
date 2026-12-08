@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MIS 276 – Sample Final Exam (Weeks 3–5)</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  body { font-size: 16px; background: var(--bg-soft); }
+  .exam { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .exam header { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 1.75rem; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+  .exam header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--blue-900), var(--blue-600), #63b3ed); }
+  .exam h1 { font-size: 2rem; margin: .2rem 0 .4rem; font-weight: 800; }
+  .exam header p { margin: .25rem 0; color: var(--ink-2); }
+  .exam header ul { margin: .4rem 0 0; padding-left: 1.2rem; color: var(--ink-2); }
+  .toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .toolbar a, .toolbar button { font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; padding: .45rem .95rem; border-radius: 9px; background: var(--blue-900); color: #fff; border: none; }
+  .toolbar .ghost { background: var(--bg-soft); color: var(--blue-900); border: 1px solid var(--border); }
+
+  .score { position: sticky; top: 0; z-index: 5; margin: 1rem 0 0; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 12px; padding: .55rem 1rem; display: flex; gap: 1.2rem; align-items: center; font-weight: 700; color: var(--ink-2); }
+  .score .bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .score .bar-in { height: 100%; width: 0; background: linear-gradient(90deg, var(--blue-900), var(--blue-600)); transition: width .25s ease; }
+  .score .ok { color: var(--green); } .score .bad { color: var(--red); }
+
+  .section-h { margin: 2rem 0 .6rem; font-size: 1.4rem; color: var(--blue-900); border-bottom: 3px solid var(--blue-600); padding-bottom: .3rem; }
+  .section-h small { font-size: .85rem; color: var(--muted); font-weight: 600; margin-left: .5rem; }
+  .q { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.2rem; margin: .8rem 0; break-inside: avoid; }
+  .q .stem { font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0 0 .6rem; }
+  .q .stem .n { color: var(--blue-600); margin-right: .35rem; }
+  .q pre.code { font-size: .82rem; margin: .2rem 0 .7rem; padding: .6rem .85rem; }
+  .q code { font-family: Consolas, 'Courier New', monospace; font-size: .92em; }
+  .opts { display: grid; gap: .45rem; }
+  .opt { display: flex; gap: .7rem; align-items: flex-start; text-align: left; width: 100%; font: inherit; font-size: 1rem; line-height: 1.4; color: var(--ink-2); background: var(--bg-soft); border: 2px solid var(--border); border-radius: 10px; padding: .5rem .75rem; cursor: pointer; transition: background .2s, border-color .2s, opacity .2s; }
+  .opt:hover { border-color: var(--blue-600); }
+  .opt .l { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .9rem; background: var(--bg); border: 2px solid var(--blue-600); color: var(--blue-900); }
+  .q.done .opt { cursor: default; }
+  .q.done .opt:hover { border-color: var(--border); }
+  .q.done .opt.correct { background: var(--green-100); border-color: var(--green); color: var(--ink); }
+  .q.done .opt.correct .l { background: var(--green); border-color: var(--green); color: #fff; }
+  .q.done .opt.picked:not(.correct) { background: var(--red-100); border-color: var(--red); }
+  .q.done .opt.picked:not(.correct) .l { background: var(--red); border-color: var(--red); color: #fff; }
+  .q.done .opt:not(.correct):not(.picked) { opacity: .5; }
+  .why { display: none; margin-top: .6rem; border-left: 4px solid var(--green); background: var(--green-100); border-radius: 8px; padding: .55rem .8rem; font-size: .97rem; line-height: 1.45; }
+  .q.done .why { display: block; }
+  .q.wrong .why { border-color: var(--amber); background: var(--amber-100); }
+  .why .src { display: block; margin-top: .3rem; font-size: .85rem; color: var(--muted); }
+
+  .anskey { margin-top: 2.2rem; }
+  .anskey table.tbl td, .anskey table.tbl th { padding: .35rem .6rem; text-align: center; }
+  .anskey[hidden] { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 13mm; }
+    body { background: #fff; font-size: 11.5px; }
+    .exam { padding: 0; max-width: none; }
+    .exam header { box-shadow: none; padding: .7rem 1rem; }
+    .toolbar, .score { display: none; }
+    .q { padding: .5rem .8rem; margin: .45rem 0; border-radius: 8px; }
+    .opt { padding: .25rem .5rem; font-size: 11.5px; border-width: 1px; }
+    .q.done .opt:not(.correct):not(.picked) { opacity: 1; }
+    body:not(.with-answers) .q .opt { background: #fff !important; border-color: var(--border) !important; color: var(--ink-2) !important; opacity: 1 !important; }
+    body:not(.with-answers) .q .opt .l { background: #fff !important; border-color: var(--blue-600) !important; color: var(--blue-900) !important; }
+    body:not(.with-answers) .why, body:not(.with-answers) .anskey { display: none !important; }
+    body.with-answers .anskey { break-before: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="exam">
+
+  <header>
+    <div class="kicker">MIS 276 · Sample Final Exam</div>
+    <h1>Practice Exam: Weeks 3–5</h1>
+    <p>Data Modeling (Week 3) · MSSQL (Week 4) · Node.js + Express API (Week 5). All questions use the bookstore database and <code>bookstore-api</code> from class.</p>
+    <ul>
+      <li><strong id="qcount">34</strong> multiple-choice questions, one correct answer each.</li>
+      <li><strong>Click an option</strong> to lock in your answer. The correct one turns green and the explanation appears.</li>
+      <li>Treat it like the real thing: answer before you look anything up. Then study every explanation, including the ones you got right.</li>
+    </ul>
+    <div class="toolbar">
+      <button type="button" id="reset">Start over</button>
+      <button type="button" class="ghost" id="revealAll">Show all answers</button>
+      <button type="button" class="ghost" id="printBlank">Print blank exam</button>
+      <button type="button" class="ghost" id="printKey">Print with answers</button>
+      <a class="ghost" href="Final%20Cheat%20Sheet.html">Cheat sheet</a>
+      <a class="ghost" href="Final%20Review.html">Review deck</a>
+    </div>
+  </header>
+
+  <div class="score" aria-live="polite">
+    <span>Answered <span id="answered">0</span> / <span id="total">0</span></span>
+    <span class="ok">✓ <span id="right">0</span></span>
+    <span class="bad">✗ <span id="wrong">0</span></span>
+    <div class="bar-wrap"><div class="bar-in" id="pbar"></div></div>
+  </div>
+
+  <div id="questions"></div>
+
+  <section class="anskey" id="key" hidden>
+    <h2 class="section-h">Answer key</h2>
+    <div id="keytable"></div>
+  </section>
+</div>
+
+<script>
+/* Each question: section, stem (HTML), optional code (HTML), options (HTML), answer (0-3), why (HTML), src (where to review). */
+const SECTIONS = [
+  { id: 'A', title: 'Section A · Data Modeling', sub: 'Week 3' },
+  { id: 'B', title: 'Section B · MSSQL', sub: 'Week 4' },
+  { id: 'C', title: 'Section C · Node.js + Express API', sub: 'Week 5' }
+];
+
+const Q = [
+  /* ---------------- Section A: Data Modeling ---------------- */
+  { s: 'A', stem: 'In the bookstore, one customer places many orders and each order belongs to one customer. Where is the foreign key?',
+    o: ['<code>CustomerID</code> on the Orders table', '<code>OrderID</code> on the Customers table', 'In a bridge table CustomerOrders', 'On both tables'],
+    a: 0, why: 'In a 1:N relationship the foreign key always sits on the <strong>many</strong> side. Customers knows nothing about orders.', src: 'Week 3 · One-to-Many (1:N)' },
+
+  { s: 'A', stem: 'Which pair needs a <strong>bridge table</strong>?',
+    o: ['Customers and Orders', 'Orders and Payments', 'Books and Authors', 'Order and Invoice (one invoice per order)'],
+    a: 2, why: 'A book can have many authors and an author can write many books: two yeses on the two-question test = M:N = bridge (<code>Author_Book</code>). The others are 1:N or 1:1.', src: 'Week 3 · Establish Relationships' },
+
+  { s: 'A', stem: 'ISBN is unique for every book. Why is it <strong>not</strong> used as the primary key of Books?',
+    o: ['SQL Server does not allow text columns to be primary keys', 'A primary key should be an invented, stable ID; business identifiers are long and can be mistyped or changed', 'ISBN values are not really unique', 'Primary keys cannot have a UNIQUE constraint'],
+    a: 1, why: 'Unique ≠ primary key. ISBN gets a UNIQUE constraint, but the PK stays a plain auto-numbered integer (BookID) that never changes.', src: 'Week 3 · Four Details That Separate Pros from Beginners' },
+
+  { s: 'A', stem: 'An Orders table stores <code>CustomerName</code> and <code>CustomerEmail</code> on every order. A customer changes their email. What is the main problem?',
+    o: ['None: storing it on every row makes queries faster, which is always better', 'The email must be updated in every one of their orders; miss one and the database holds two "truths"', 'SQL Server will reject the second order with the same email', 'Orders cannot have text columns'],
+    a: 1, why: 'This is a <strong>normalization</strong> problem: the same fact stored in many rows. The fix is a Customers table with the email stored once, and a CustomerID foreign key on Orders.', src: 'Week 3 · Normalization' },
+
+  { s: 'A', stem: 'A proposed Orders table has a column <code>BookTitles</code> containing <code>"1984, Dune, Animal Farm"</code>. What is the best fix?',
+    o: ['Make the column longer, e.g. NVARCHAR(MAX)', 'Store BookIDs instead: <code>"1, 2, 3"</code>', 'Add columns Book1, Book2, Book3 to Orders', 'Create a bridge table OrderBooks with one row per order–book pair'],
+    a: 3, why: 'A comma-list is a hidden M:N. You cannot count, enforce or attach a quantity to items in a string. The bridge OrderBooks holds OrderID, BookID, Quantity and UnitPrice.', src: 'Week 3 · The Bridge Table / Find the Flaws' },
+
+  { s: 'A', stem: 'Students enrol in many courses and courses have many students, using a bridge table Enrollments. Where does the student\'s <strong>grade</strong> for a course belong?',
+    o: ['In the Students table', 'In the Courses table', 'In the Enrollments bridge table', 'In a Grades table with no foreign keys'],
+    a: 2, why: 'A grade is a fact about the <strong>pair</strong> (this student in this course), so it lives on the bridge, just like Quantity on OrderBooks and isMain on Author_Book.', src: 'Week 3 · Call It: 1:N or M:N?' },
+
+  { s: 'A', stem: 'How should a user\'s password be stored?',
+    o: ['As plain text in Users, so support staff can read it', 'As a one-way hash (e.g. bcrypt) in Users', 'On every order, for faster checkout', 'In the <code>.env</code> file'],
+    a: 1, why: 'Never plain text: even the database administrator should not be able to read a password. Store a one-way hash, in Users only.', src: 'Week 3 · Talk It Through' },
+
+  { s: 'A', stem: '"An online bookstore sells books, each written by one or more authors. Customers place orders… Each book has a stock level." Which noun is an <strong>attribute</strong>, not an entity?',
+    o: ['Authors', 'Customers', 'Stock', 'Orders'],
+    a: 2, why: 'Stock is a fact about a book, so it is a column of Books. Entities are nouns with independent existence that get their own rows.', src: 'Week 3 · Step 1: Hunt the Nouns' },
+
+  { s: 'A', stem: 'The bookstore ERD has 5 entities. How many tables does the final database have, and why?',
+    o: ['5, one per entity', '6, one extra for the 1:N relationships', '7, because the two M:N relationships each become a bridge table', '10, one per relationship plus one per entity'],
+    a: 2, why: '5 entities (Books, Authors, Customers, Orders, Payments) + 2 bridges (OrderBooks, Author_Book) = 7 tables, with 6 relationships.', src: 'Week 3 · The Complete Bookstore ERD' },
+
+  /* ---------------- Section B: MSSQL ---------------- */
+  { s: 'B', stem: 'What does <code>BookID INT IDENTITY(1,1) PRIMARY KEY</code> do?',
+    o: ['SQL Server numbers new rows automatically, starting at 1 and increasing by 1, and each value is unique', 'It allows only one row in the table', 'You must type 1 for the first book, 2 for the second, and so on', 'It makes BookID optional'],
+    a: 0, why: 'IDENTITY(seed, increment) = start at 1, step 1. You never type the ID in an INSERT; the database assigns it.', src: 'Week 4 · Every Mark on Your ERD Has a SQL Keyword' },
+
+  { s: 'B', stem: 'Which data type should <code>Price</code> use?',
+    o: ['FLOAT', 'INT', 'NVARCHAR(10)', 'DECIMAL(10,2)'],
+    a: 3, why: 'DECIMAL(10,2) stores money exactly to the cent. FLOAT stores approximations, so totals drift by fractions of a cent.', src: 'Week 4 · Six Data Types' },
+
+  { s: 'B', stem: 'Why does the schema use <code>NVARCHAR</code> instead of <code>VARCHAR</code> for names and titles?',
+    o: ['NVARCHAR is faster', 'VARCHAR cannot be used with NOT NULL', 'NVARCHAR columns are automatically unique', 'NVARCHAR stores Unicode, so names in Arabic or with accents (Zoé) are stored correctly'],
+    a: 3, why: 'The N means Unicode (national characters). Write text values as <code>N\'…\'</code>.', src: 'Week 4 · Six Data Types' },
+
+  { s: 'B', stem: 'A script creates <code>OrderBooks</code> (with foreign keys to Orders and Books) before Orders and Books exist. What happens?',
+    o: ['It works; SQL Server reorders the statements', 'OrderBooks is created without its foreign keys', 'Error Msg 1767: the foreign key references an invalid table', 'Error Msg 2627: duplicate key'],
+    a: 2, why: 'A table can only reference a table that already exists. Create parents first: Customers, Books, Authors → Orders, Author_Book → Payments, OrderBooks.', src: 'Week 4 · Parents First, Children After' },
+
+  { s: 'B', stem: 'You need to remove the Authors and Author_Book tables. Which order works?',
+    o: ['<code>DROP TABLE Author_Book;</code> then <code>DROP TABLE Authors;</code>', '<code>DROP TABLE Authors;</code> then <code>DROP TABLE Author_Book;</code>', 'Either order works', 'Neither: tables with foreign keys can never be dropped'],
+    a: 0, why: 'Drop in reverse: child first. Dropping Authors first fails with Msg 3726 because Author_Book still references it.', src: 'Week 4 · ALTER and DROP' },
+
+  { s: 'B', stem: 'What does this statement do?', code: '<span class="kw">UPDATE</span> Orders <span class="kw">SET</span> Status = <span class="str">N\'Completed\'</span>;',
+    o: ['It updates only the most recent order', 'It fails, because WHERE is required', 'It asks for confirmation first', 'It sets every order in the table to Completed'],
+    a: 3, why: 'Without WHERE, UPDATE and DELETE affect <strong>every row</strong>, with no warning and no undo. WHERE is your seatbelt.', src: 'Week 4 · WHERE Is Your Seatbelt' },
+
+  { s: 'B', stem: 'There is no customer with ID 999. What happens?', code: '<span class="kw">INSERT INTO</span> Orders (CustomerID, TotalAmount) <span class="kw">VALUES</span> (999, 20.00);',
+    o: ['It is refused with Msg 547 (FOREIGN KEY conflict) and no row is inserted', 'The order is inserted with CustomerID = NULL', 'SQL Server creates customer 999 automatically', 'The order is inserted and a warning is shown'],
+    a: 0, why: 'The foreign key FK_Orders_Customers guarantees that every order points at a customer who exists. The database refuses bad data by itself.', src: 'Week 4 · The Database Says No' },
+
+  { s: 'B', stem: 'Which value correctly inserts the title <em>Sorcerer\'s Stone</em> in SQL Server?',
+    o: ['<code>N\'Sorcerer\\\'s Stone\'</code>', '<code>N\'Sorcerer\'\'s Stone\'</code>', '<code>"Sorcerer\'s Stone"</code>', '<code>N\'Sorcerer\'s Stone\'</code>'],
+    a: 1, why: 'Inside single quotes, an apostrophe is written twice. A backslash does not work in SQL Server.', src: 'Week 4 · INSERT: One Sentence, One Row' },
+
+  { s: 'B', stem: 'Which query lists the books cheaper than 13, <strong>cheapest first</strong>?',
+    o: ['<code>SELECT Title, Price FROM Books WHERE Price &lt; 13 ORDER BY Price DESC;</code>', '<code>SELECT Title, Price FROM Books HAVING Price &lt; 13;</code>', '<code>SELECT Title, Price FROM Books WHERE Price &lt; 13 ORDER BY Price;</code>', '<code>SELECT Title, Price FROM Books ORDER BY Price WHERE Price &lt; 13;</code>'],
+    a: 2, why: 'WHERE filters rows; ORDER BY sorts ascending by default. DESC would put the most expensive first, HAVING is for groups, and WHERE must come before ORDER BY.', src: 'Week 4 · SELECT: Asking the Database a Question' },
+
+  { s: 'B', stem: 'Which JOIN correctly shows each order next to its customer\'s name?',
+    o: ['<code>FROM Orders o JOIN Customers c ON o.OrderID = c.CustomerID</code>', '<code>FROM Orders o JOIN Customers c ON o.CustomerID = c.CustomerID</code>', '<code>FROM Orders o JOIN Customers c ON o.TotalAmount = c.CustomerID</code>', '<code>FROM Orders o, Customers c</code> with no condition'],
+    a: 1, why: 'The ON clause is the relationship line from the ERD: the foreign key (Orders.CustomerID) equals the primary key (Customers.CustomerID).', src: 'Week 4 · JOIN: Follow the Foreign Key' },
+
+  { s: 'B', stem: 'To list every book with its authors\' names, how many JOINs do you need?',
+    o: ['None', '1: Books JOIN Authors', '2: Books → Author_Book → Authors', '3: Books → OrderBooks → Author_Book → Authors'],
+    a: 2, why: 'Books and Authors are M:N, so the path goes through the bridge: two ERD lines crossed = two JOINs.', src: 'Week 4 · Across a Bridge: Two JOINs' },
+
+  { s: 'B', stem: '<em>Tales of the Unknown</em> has 3 authors. A JOIN across Books → Author_Book → Authors for this one book returns how many rows?',
+    o: ['3', '1', '5', '8'],
+    a: 0, why: 'A JOIN returns one row per matching pair, so the book appears three times. The API later folds these rows into one book with an Authors list.', src: 'Week 4 · Across a Bridge / Week 5 · Folding Rows' },
+
+  { s: 'B', stem: 'This query fails with Msg 8120. Why?', code: '<span class="kw">SELECT</span> PaymentMethod, Amount\n<span class="kw">FROM</span> Payments\n<span class="kw">GROUP BY</span> PaymentMethod;',
+    o: ['Amount is not in GROUP BY and not inside an aggregate function', 'You cannot GROUP BY a text column', 'GROUP BY requires a HAVING clause', 'Payments has no PaymentMethod column'],
+    a: 0, why: 'After grouping, every selected column must be a grouping column or summarized (SUM, COUNT, AVG, MIN, MAX). One pile becomes one row, and one cell cannot hold several amounts.', src: 'Week 4 · The One Rule of GROUP BY' },
+
+  { s: 'B', stem: 'What is the difference between WHERE and HAVING?',
+    o: ['They are identical; HAVING is just newer', 'WHERE filters rows before grouping; HAVING filters whole groups after GROUP BY', 'WHERE works only on numbers; HAVING works on text', 'HAVING filters rows before grouping; WHERE filters groups after'],
+    a: 1, why: '<code>WHERE OrderID &lt;= 8</code> removes rows before the piles are made; <code>HAVING COUNT(*) &gt;= 2</code> removes whole piles afterwards.', src: 'Week 4 · The One Rule of GROUP BY' },
+
+  { s: 'B', stem: 'Which expression gives the <strong>revenue</strong> each book actually earned?',
+    o: ['<code>SUM(b.Price)</code>', '<code>COUNT(*) * b.Price</code>', '<code>AVG(ob.UnitPrice)</code>', '<code>SUM(ob.Quantity * ob.UnitPrice)</code>'],
+    a: 3, why: 'Revenue is what customers paid on the day: quantity × the price stored on the order line. Books.Price is only today\'s price.', src: 'Week 4 · "What Are Our Three Best Sellers?"' },
+
+  /* ---------------- Section C: API ---------------- */
+  { s: 'C', stem: 'Why should the storefront\'s page code <strong>not</strong> connect to SQL Server and run SQL directly?',
+    o: ['Browsers cannot send HTTP requests', 'SQL Server only accepts connections from Postman', 'The database password would ship to every visitor, and anyone could run any SQL', 'JSON cannot represent table rows'],
+    a: 2, why: 'Page code runs on the customer\'s computer. The API is the counter between customer and stockroom: only it knows the password and the SQL, and it enforces the rules once for every app.', src: 'Week 5 · Why Can\'t the Storefront Just Run SQL?' },
+
+  { s: 'C', stem: 'Following REST, which request changes the price of book 8?',
+    o: ['<code>GET /updateBook?id=8&amp;price=16.99</code>', '<code>PUT /books/8</code> with <code>{ "price": 16.99 }</code> in the body', '<code>POST /books/8/update</code>', '<code>DELETE /books/8</code> then <code>POST /books</code>'],
+    a: 1, why: 'Nouns in the URL, verbs in the method. Update = PUT = UPDATE … WHERE BookID = 8. A GET must never change data.', src: 'Week 5 · REST' },
+
+  { s: 'C', stem: '<code>POST /books</code> inserts a new book successfully. Which status code should the API return?',
+    o: ['200 OK', '204 No Content', '409 Conflict', '201 Created'],
+    a: 3, why: '201 means a new row now exists. The bookstore API also returns the new BookID (from <code>OUTPUT INSERTED.BookID</code>).', src: 'Week 5 · Six Status Codes' },
+
+  { s: 'C', stem: 'A client sends <code>POST /books</code> with an ISBN that already exists in the database. Which status code fits best?',
+    o: ['400 Bad Request', '404 Not Found', '409 Conflict', '500 Internal Server Error'],
+    a: 2, why: 'The data is well-formed but clashes with an existing row. The API maps SQL Msg 2627 (UNIQUE) and Msg 547 (FK) to 409.', src: 'Week 5 · Update and Delete: Translate the Database\'s "No"' },
+
+  { s: 'C', stem: 'In Express, a route is declared as <code>app.get("/books/:id", …)</code>. A client requests <code>/books/8</code>. Where is the 8, and in what form?',
+    o: ['In <code>req.params.id</code>, as the text "8"', 'In <code>req.body.id</code>, as a number', 'In <code>res.params.id</code>, as a number', 'In <code>req.query.id</code>, as the text "8"'],
+    a: 0, why: '<code>:id</code> is a placeholder; Express puts the value in <code>req.params.id</code> as a string, which is why the code calls <code>parseInt</code>. <code>req.query</code> is for <code>?page=1</code>-style values.', src: 'Week 5 · Lab Step 5' },
+
+  { s: 'C', stem: 'What does <code>app.use(express.json())</code> do?',
+    o: ['It reads the JSON body of each request and puts it in <code>req.body</code>', 'It converts every response to JSON', 'It connects the API to SQL Server', 'It validates the request with Joi'],
+    a: 0, why: 'It is middleware. Without it, <code>req.body</code> is empty and POST/PUT handlers cannot read the data.', src: 'Week 5 · Lab Step 6' },
+
+  { s: 'C', stem: 'A controller runs this code. What does the client receive?', code: '<span class="kw">const</span> result = pool.request().query(<span class="str">"SELECT * FROM Books"</span>);\nres.json(result.recordset);',
+    o: ['All books, as JSON', 'An empty reply, because <code>result</code> is a Promise and <code>recordset</code> is undefined', 'A 404 error', 'Node stops serving all other requests until the query finishes'],
+    a: 1, why: 'Without <code>await</code>, the query has only started. Add <code>await</code> (inside an <code>async</code> function) to wait for the rows without freezing Node.', src: 'Week 5 · async &amp; await' },
+
+  { s: 'C', stem: 'Which code is <strong>safe</strong> from SQL injection?',
+    o: ['<code>.query(`SELECT * FROM Books WHERE BookID = ${req.params.id}`)</code>', '<code>.query("SELECT * FROM Books WHERE BookID = " + req.params.id)</code>', '<code>.input("bookId", sql.Int, bookId).query("SELECT * FROM Books WHERE BookID = @bookId")</code>', 'All three are equally safe'],
+    a: 2, why: 'With a typed parameter, the SQL text and the value travel separately and the value is never read as code. Gluing input into the string lets <code>1; DELETE FROM Payments</code> run.', src: 'Week 5 · Never Glue User Input Into SQL' },
+
+  { s: 'C', stem: 'Which file must <strong>never</strong> be committed to GitHub?',
+    o: ['<code>package.json</code>', '<code>server.js</code>', '<code>.env.example</code>', '<code>.env</code>'],
+    a: 3, why: '<code>.env</code> holds the real database password. It is listed in <code>.gitignore</code>; only <code>.env.example</code>, with placeholder values, is committed. (<code>node_modules/</code> is not committed either.)', src: 'Week 5 · One Connection Pool, Secrets in .env' },
+
+  { s: 'C', stem: 'In <code>routes/orders.js</code>, the route <code>/:id</code> is listed <strong>before</strong> <code>/stats</code>. What happens on <code>GET /orders/stats</code>?',
+    o: ['Express picks the more specific route, /stats, automatically', 'The server refuses to start', 'It is treated as an order whose ID is "stats"', 'Express returns both responses'],
+    a: 2, why: 'Express tries routes in the order they are registered, and <code>/:id</code> matches anything. That is why <code>/stats</code> must come first, and the 404 catch-all must come after every router.', src: 'Week 5 · Three Safety Nets' }
+];
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+const host = document.getElementById('questions');
+let n = 0;
+
+SECTIONS.forEach(sec => {
+  const qs = Q.filter(q => q.s === sec.id);
+  const h = document.createElement('h2');
+  h.className = 'section-h';
+  h.innerHTML = sec.title + '<small>' + sec.sub + ' · ' + qs.length + ' questions</small>';
+  host.appendChild(h);
+  qs.forEach(q => {
+    n++;
+    q.n = n;
+    const el = document.createElement('div');
+    el.className = 'q';
+    el.innerHTML =
+      '<p class="stem"><span class="n">' + n + '.</span>' + q.stem + '</p>' +
+      (q.code ? '<pre class="code">' + q.code + '</pre>' : '') +
+      '<div class="opts">' + q.o.map((t, i) =>
+        '<button type="button" class="opt' + (i === q.a ? ' correct' : '') + '" data-i="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + t + '</span></button>'
+      ).join('') + '</div>' +
+      '<div class="why"><strong>Answer ' + LETTERS[q.a] + '.</strong> ' + q.why + '<span class="src">Review: ' + q.src + '</span></div>';
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (el.classList.contains('done')) return;
+      b.classList.add('picked');
+      el.classList.add('done');
+      q.picked = Number(b.dataset.i);
+      if (q.picked !== q.a) el.classList.add('wrong');
+      update();
+    }));
+    q.el = el;
+    host.appendChild(el);
+  });
+});
+
+document.getElementById('qcount').textContent = Q.length;
+document.getElementById('total').textContent = Q.length;
+
+// answer key table, 11 per row
+const keyRows = [];
+for (let i = 0; i < Q.length; i += 11) {
+  const chunk = Q.slice(i, i + 11);
+  keyRows.push('<tr><th>Q</th>' + chunk.map(q => '<th>' + q.n + '</th>').join('') + '</tr>' +
+               '<tr><th>Ans</th>' + chunk.map(q => '<td>' + LETTERS[q.a] + '</td>').join('') + '</tr>');
+}
+document.getElementById('keytable').innerHTML = '<table class="tbl">' + keyRows.join('') + '</table>';
+
+function update() {
+  const answered = Q.filter(q => q.picked !== undefined);
+  const right = answered.filter(q => q.picked === q.a).length;
+  document.getElementById('answered').textContent = answered.length;
+  document.getElementById('right').textContent = right;
+  document.getElementById('wrong').textContent = answered.length - right;
+  document.getElementById('pbar').style.width = (answered.length / Q.length * 100).toFixed(1) + '%';
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+  Q.forEach(q => {
+    delete q.picked;
+    q.el.classList.remove('done', 'wrong');
+    q.el.querySelectorAll('.opt').forEach(b => b.classList.remove('picked'));
+  });
+  document.getElementById('key').hidden = true;
+  update();
+  window.scrollTo({ top: 0 });
+});
+
+document.getElementById('revealAll').addEventListener('click', () => {
+  Q.forEach(q => q.el.classList.add('done'));
+  document.getElementById('key').hidden = false;
+});
+
+document.getElementById('printBlank').addEventListener('click', () => {
+  document.body.classList.remove('with-answers');
+  window.print();
+});
+document.getElementById('printKey').addEventListener('click', () => {
+  document.body.classList.add('with-answers');
+  const keyEl = document.getElementById('key');
+  const wasHidden = keyEl.hidden;
+  const notDone = Q.filter(q => !q.el.classList.contains('done'));
+  keyEl.hidden = false;
+  notDone.forEach(q => q.el.classList.add('done'));
+  window.print();
+  notDone.forEach(q => q.el.classList.remove('done'));
+  keyEl.hidden = wasHidden;
+  document.body.classList.remove('with-answers');
+});
+
+update();
+</script>
+</body>
+</html>

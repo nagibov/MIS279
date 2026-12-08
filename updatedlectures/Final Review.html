@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MIS 276 – Final Exam Review: Weeks 3–5</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* multiple-choice slides: options stay visible, the next click reveals the answer */
+  .mcq { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin: 1.1rem 0 0; }
+  .mcq.one { grid-template-columns: 1fr; }
+  .opt {
+    display: flex; gap: .8rem; align-items: flex-start;
+    background: var(--bg-soft); border: 2px solid var(--border); border-radius: 14px;
+    padding: .8rem 1rem; font-size: 1.12rem; line-height: 1.4; color: var(--ink-2);
+    transition: background .4s ease, border-color .4s ease, opacity .4s ease, box-shadow .4s ease;
+  }
+  .opt .l {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+    background: var(--bg); border: 2px solid var(--blue-600); color: var(--blue-900);
+  }
+  .opt code, .callout code, .card code { font-family: Consolas, 'Courier New', monospace; font-size: .92em; }
+  .slide:has(.reveal.on) .opt.correct {
+    background: var(--green-100); border-color: var(--green); color: var(--ink);
+    box-shadow: 0 0 0 4px rgba(47, 133, 90, .18);
+  }
+  .slide:has(.reveal.on) .opt.correct .l { background: var(--green); border-color: var(--green); color: #fff; }
+  .slide:has(.reveal.on) .opt:not(.correct) { opacity: .45; }
+  .qtitle { font-size: 1.9rem; }
+  .qnum { color: var(--blue-600); margin-right: .4rem; }
+  @media print {
+    .opt.correct { background: var(--green-100); border-color: var(--green); }
+  }
+  @media (max-width: 900px) { .mcq { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="deck" id="deck">
+
+    <!-- ================================================== -->
+    <!-- 1. TITLE                                            -->
+    <!-- ================================================== -->
+    <section class="slide divider active">
+      <div class="kicker">MIS 276 · E-Commerce &amp; Digital Business</div>
+      <span class="lecture-num">Final Review</span>
+      <h2 class="title">Data Modeling, SQL &amp; the API</h2>
+      <p class="subtitle">Everything from Weeks 3, 4 and 5 that the final exam can ask,<br/>with practice questions answered live.</p>
+      <p class="small">Part 1 · Data Modeling &nbsp;&nbsp;|&nbsp;&nbsp; Part 2 · MSSQL &nbsp;&nbsp;|&nbsp;&nbsp; Part 3 · Node.js + Express API</p>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 2. HOW TODAY WORKS                                  -->
+    <!-- ================================================== -->
+    <section class="slide">
+      <div class="kicker">Final Review · Today</div>
+      <h2 class="title">How Today Works</h2>
+      <p class="subtitle">The exam is multiple choice. Today we review each topic, then practise the way the exam asks.</p>
+      <div class="grid three">
+        <div class="card accent-blue" data-build>
+          <h3>1 · Recap</h3>
+          <p>A few slides per week, only what you need to know. Every fact is also on the <strong>cheat sheet</strong>.</p>
+        </div>
+        <div class="card accent-amber" data-build>
+          <h3>2 · You vote</h3>
+          <p>A question appears with four options. Pick A, B, C or D <strong>before</strong> the answer is shown. Hands up or shout it out.</p>
+        </div>
+        <div class="card accent-green" data-build>
+          <h3>3 · We explain</h3>
+          <p>The correct option lights up, with the reason. The reason is what you study, not the letter.</p>
+        </div>
+      </div>
+      <div class="card" data-build>
+        <h3>Five habits for multiple-choice exams</h3>
+        <ul>
+          <li><strong>Read all four options</strong> before choosing. Often two look right; one is <em>more</em> right.</li>
+          <li><strong>Watch for NOT</strong> and EXCEPT: "Which is <strong>not</strong> a flaw?" flips the question.</li>
+          <li><strong>Eliminate</strong> the options you know are wrong, then compare what's left.</li>
+          <li><strong>For code questions</strong>, trace it line by line, as if you were SQL Server or Node.</li>
+          <li><strong>Don't leave blanks.</strong> If you're stuck, eliminate and make your best guess.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- 3. THE BIG PICTURE                                  -->
+    <!-- ================================================== -->
+    <section class="slide">
+      <div class="kicker">Final Review · The Big Picture</div>
+      <h2 class="title">Three Weeks, One Bookstore</h2>
+      <p class="subtitle">Every exam question lives somewhere on this path. If you know where you are on it, you can reason out the answer.</p>
+      <div class="grid three">
+        <div class="card accent-purple" data-build>
+          <h3>Week 3 · The blueprint</h3>
+          <p><strong>ERD:</strong> entities, attributes, keys, 1:N and M:N, bridge tables, normalization.</p>
+          <p class="small">Output: the 7-table bookstore diagram.</p>
+        </div>
+        <div class="card accent-blue" data-build>
+          <h3>Week 4 · The building</h3>
+          <p><strong>MSSQL:</strong> CREATE TABLE and constraints, INSERT/UPDATE/DELETE, SELECT, JOIN, GROUP BY.</p>
+          <p class="small">Output: ClassDemo, running in SQL Server.</p>
+        </div>
+        <div class="card accent-green" data-build>
+          <h3>Week 5 · The counter</h3>
+          <p><strong>API:</strong> HTTP, JSON, REST, status codes, Express routes and controllers, security.</p>
+          <p class="small">Output: bookstore-api on port 4000.</p>
+        </div>
+      </div>
+      <div class="callout" data-build><strong>The thread through all three:</strong> one ERD line = one FOREIGN KEY = one JOIN = one nested path like <code>/customers/3/orders</code>. Learn it once, use it three times.</div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- PART 1 · DATA MODELING                              -->
+    <!-- ================================================== -->
+    <section class="slide divider">
+      <div class="kicker">Part 1 · Week 3</div>
+      <h2 class="title">Data Modeling &amp; the ERD</h2>
+      <p class="subtitle">Keys · Relationships · Bridge tables · Normalization · Best practices</p>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 1 · Recap</div>
+      <h2 class="title">Tables, Keys and Relationships</h2>
+      <div class="grid two">
+        <div class="card" data-build>
+          <h3>Vocabulary</h3>
+          <ul>
+            <li><strong>Entity → table</strong> (Books) · <strong>Attribute → column</strong> (Price) · <strong>Record → row</strong> (<em>1984</em>)</li>
+            <li><strong>Primary key:</strong> unique and stable, never reused or changed. An invented ID (BookID), not Title or ISBN.</li>
+            <li><strong>Foreign key:</strong> a column holding another table's PK (Orders.CustomerID).</li>
+            <li><strong>Unique ≠ PK:</strong> ISBN and Email get UNIQUE, the PK stays a plain integer.</li>
+          </ul>
+        </div>
+        <div class="card" data-build>
+          <h3>Relationships</h3>
+          <ul>
+            <li><strong>1:N</strong>: FK on the <strong>many</strong> side. One customer, many orders → Orders carries CustomerID.</li>
+            <li><strong>M:N</strong>: a <strong>bridge table</strong> with two FKs. Orders ↔ Books → OrderBooks.</li>
+            <li><strong>1:1</strong>: rare; often merged (Order ↔ Invoice).</li>
+            <li><strong>Two-question test:</strong> "One A, many Bs?" and "One B, many As?" One yes = 1:N, two = M:N.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout amber" data-build><strong>Cardinality is a business rule, not a math fact.</strong> Product ↔ Category is 1:N if each product has one category, M:N if it can have several. Both can be right.</div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 1 · Recap</div>
+      <h2 class="title">Bridges, Normalization and Pro Details</h2>
+      <div class="grid two">
+        <div class="card accent-purple" data-build>
+          <h3>Bridge tables carry facts about the pair</h3>
+          <ul>
+            <li>OrderBooks: <strong>Quantity</strong>, <strong>UnitPrice</strong> (the price at the moment of sale)</li>
+            <li>Author_Book: <strong>isMain</strong> (who goes first on the cover)</li>
+            <li>Enrollments (Student ↔ Course): the <strong>Grade</strong></li>
+            <li>A comma-list column (<code>"1984, Dune"</code>) is a hidden M:N: replace it with a bridge.</li>
+          </ul>
+        </div>
+        <div class="card accent-blue" data-build>
+          <h3>Normalization</h3>
+          <ul>
+            <li>Every fact lives in <strong>exactly one place</strong>.</li>
+            <li>Smell: the same email typed on every order → update one, miss one → two "truths".</li>
+            <li>Fix: extract to its own table (Customers) and point at it with a FK.</li>
+            <li>Trade-off: more tables = more JOINs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid four" data-build>
+        <div class="card"><h3>Money</h3><p>DECIMAL(10,2), never FLOAT</p></div>
+        <div class="card"><h3>Passwords</h3><p>One-way hash (bcrypt), never plain text</p></div>
+        <div class="card"><h3>Guardrails</h3><p>NOT NULL, DEFAULT 'Pending', CHECK Qty &gt; 0</p></div>
+        <div class="card"><h3>The ERD</h3><p>5 entities + 2 bridges = 7 tables, 6 relationships</p></div>
+      </div>
+    </section>
+
+    <!-- Q1 -->
+    <section class="slide">
+      <div class="kicker">Part 1 · Practice · Question 1 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q1</span>Customers write reviews. Each review has exactly one author. Where does the foreign key go?</h2>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>ReviewID on the Customers table</span></div>
+        <div class="opt correct"><span class="l">B</span><span>CustomerID on the Reviews table</span></div>
+        <div class="opt"><span class="l">C</span><span>In a bridge table CustomerReviews</span></div>
+        <div class="opt"><span class="l">D</span><span>On both tables, pointing at each other</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer B.</strong> One customer, many reviews: that's 1:N, and the FK always sits on the <strong>many</strong> side. A bridge (C) is only needed for M:N. Customers can't hold ReviewID (A): one column can't point at many rows.</div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="slide">
+      <div class="kicker">Part 1 · Practice · Question 2 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q2</span>A teammate proposes this table. Which of these is <u>NOT</u> a flaw?</h2>
+      <pre class="code tight">Table Orders { OrderID int, CustomerEmail varchar, BookTitles varchar <span class="cm">// "1984, Dune"</span>, Total float }</pre>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>OrderID is not declared as the primary key</span></div>
+        <div class="opt"><span class="l">B</span><span>The customer's email is retyped on every order</span></div>
+        <div class="opt"><span class="l">C</span><span>BookTitles stores a comma-separated list</span></div>
+        <div class="opt correct"><span class="l">D</span><span>OrderID uses the <code>int</code> data type</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer D.</strong> An integer is exactly right for an ID. A, B and C are real flaws: no PK, duplicated facts (normalize into Customers + FK), and a hidden M:N that needs the OrderBooks bridge. Bonus flaw: <code>Total float</code> should be DECIMAL.</div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="slide">
+      <div class="kicker">Part 1 · Practice · Question 3 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q3</span>Why does OrderBooks store <code>UnitPrice</code> when Books already has a <code>Price</code> column?</h2>
+      <div class="mcq one">
+        <div class="opt"><span class="l">A</span><span>It is a mistake: the same fact stored twice breaks normalization</span></div>
+        <div class="opt"><span class="l">B</span><span>SQL Server cannot JOIN to Books to read the price</span></div>
+        <div class="opt correct"><span class="l">C</span><span>It records the price paid at the moment of sale, so a later price change doesn't rewrite old revenue</span></div>
+        <div class="opt"><span class="l">D</span><span>Books.Price can be NULL, so a backup copy is needed</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> They are <em>different</em> facts: Books.Price is today's price; UnitPrice is history, and history must not change. That's why revenue queries use <code>SUM(Quantity * UnitPrice)</code>. Option A is the trap: it sounds like normalization, but it isn't duplication.</div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="slide">
+      <div class="kicker">Part 1 · Practice · Question 4 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q4</span>A book can have several authors, and an author can write several books. What does the design need?</h2>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>An AuthorIDs column on Books listing every author</span></div>
+        <div class="opt"><span class="l">B</span><span>A BookID foreign key on Authors</span></div>
+        <div class="opt"><span class="l">C</span><span>Merging Books and Authors into one table</span></div>
+        <div class="opt correct"><span class="l">D</span><span>A bridge table with BookId and AuthorId foreign keys</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer D.</strong> Two yeses on the two-question test = M:N = bridge. In our schema it's <strong>Author_Book</strong>, which also carries a fact about the pair: <code>isMain</code>. B only works if each author wrote one book; A is the comma-list mistake.</div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- PART 2 · SQL                                        -->
+    <!-- ================================================== -->
+    <section class="slide divider">
+      <div class="kicker">Part 2 · Week 4</div>
+      <h2 class="title">MSSQL: From ERD to a Live Database</h2>
+      <p class="subtitle">CREATE TABLE · Constraints · Creation order · INSERT, UPDATE, DELETE · SELECT · JOIN · GROUP BY</p>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 2 · Recap</div>
+      <h2 class="title">Building Tables That Refuse Bad Data</h2>
+      <div class="grid two">
+        <div>
+<pre class="code" style="font-size:.8rem"><span class="kw">CREATE TABLE</span> OrderBooks (
+  OrderBookID <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+  OrderID     <span class="kw">INT NOT NULL</span>,
+  BookID      <span class="kw">INT NOT NULL</span>,
+  Quantity    <span class="kw">INT NOT NULL CHECK</span> (Quantity &gt; 0),
+  UnitPrice   <span class="kw">DECIMAL</span>(10,2) <span class="kw">NOT NULL</span>,
+  <span class="kw">CONSTRAINT</span> FK_OrderBooks_Orders
+    <span class="kw">FOREIGN KEY</span> (OrderID) <span class="kw">REFERENCES</span> Orders(OrderID),
+  <span class="kw">CONSTRAINT</span> FK_OrderBooks_Books
+    <span class="kw">FOREIGN KEY</span> (BookID) <span class="kw">REFERENCES</span> Books(BookID)
+);</pre>
+        </div>
+        <div>
+          <table class="tbl" data-build>
+            <tr><th>ERD mark</th><th>SQL</th></tr>
+            <tr><td>Auto-numbered PK</td><td>IDENTITY(1,1) PRIMARY KEY</td></tr>
+            <tr><td>Required</td><td>NOT NULL</td></tr>
+            <tr><td>No duplicates</td><td>UNIQUE</td></tr>
+            <tr><td>Default</td><td>DEFAULT 'Pending' / GETDATE()</td></tr>
+            <tr><td>Relationship</td><td>FOREIGN KEY … REFERENCES</td></tr>
+            <tr><td>Business rule</td><td>CHECK</td></tr>
+          </table>
+          <div class="callout" data-build><strong>Types:</strong> INT · DECIMAL(10,2) for money · NVARCHAR (Unicode) · NVARCHAR(MAX) · DATE/DATETIME · BIT</div>
+        </div>
+      </div>
+      <div class="callout amber" data-build><strong>Parents first:</strong> Customers, Books, Authors → Orders, Author_Book → Payments, OrderBooks. Create and insert in that order; <strong>drop in reverse</strong>.</div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 2 · Recap</div>
+      <h2 class="title">Changing Data, and the Database Saying No</h2>
+      <div class="grid two">
+        <div class="card" data-build>
+          <h3>INSERT · UPDATE · DELETE</h3>
+          <ul>
+            <li>Always list the columns; never type the IDENTITY column.</li>
+            <li>Text as <code>N'…'</code>; apostrophe doubled: <code>N'Sorcerer''s Stone'</code>.</li>
+            <li><code>SCOPE_IDENTITY()</code> returns the ID you just created.</li>
+            <li><strong>WHERE is your seatbelt:</strong> without it, UPDATE/DELETE hits <em>every</em> row.</li>
+          </ul>
+        </div>
+        <div class="card" data-build>
+          <h3>Error numbers to recognise</h3>
+          <table class="tbl" style="font-size:.92rem">
+            <tr><td><strong>547</strong></td><td>FOREIGN KEY or CHECK conflict</td></tr>
+            <tr><td><strong>2627</strong></td><td>Duplicate in a UNIQUE / PK</td></tr>
+            <tr><td><strong>1767</strong></td><td>FK references a table that doesn't exist (yet)</td></tr>
+            <tr><td><strong>2714</strong></td><td>Table already exists (script run twice)</td></tr>
+            <tr><td><strong>3726</strong></td><td>Can't drop: still referenced by a FK</td></tr>
+            <tr><td><strong>8120</strong></td><td>Column not in GROUP BY or an aggregate</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="callout green" data-build>A refused statement inserts <strong>zero</strong> rows and names the constraint, table and column. The database defends itself even when the app has a bug.</div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 2 · Recap</div>
+      <h2 class="title">SELECT, JOIN and GROUP BY</h2>
+      <div class="grid two">
+        <div>
+<pre class="code" style="font-size:.8rem"><span class="kw">SELECT TOP</span> (3) b.Title,
+       <span class="kw">SUM</span>(ob.Quantity) <span class="kw">AS</span> UnitsSold,
+       <span class="kw">SUM</span>(ob.Quantity * ob.UnitPrice) <span class="kw">AS</span> Revenue
+<span class="kw">FROM</span> OrderBooks ob
+<span class="kw">JOIN</span> Books b <span class="kw">ON</span> ob.BookID = b.BookID
+<span class="kw">WHERE</span> ob.Quantity &gt; 0          <span class="cm">-- rows, before</span>
+<span class="kw">GROUP BY</span> b.Title
+<span class="kw">HAVING</span> <span class="kw">SUM</span>(ob.Quantity) &gt;= 5    <span class="cm">-- groups, after</span>
+<span class="kw">ORDER BY</span> Revenue <span class="kw">DESC</span>;</pre>
+          <p class="small">Written order: SELECT · FROM · JOIN … ON · WHERE · GROUP BY · HAVING · ORDER BY</p>
+        </div>
+        <div class="card" data-build>
+          <h3>Rules that get tested</h3>
+          <ul>
+            <li><strong>ON</strong> = the ERD line: FK = PK.</li>
+            <li><strong>One JOIN per line you cross:</strong> Books → Author_Book → Authors = 2 JOINs.</li>
+            <li>One row per matching pair: a book with 3 authors = 3 rows.</li>
+            <li>JOIN drops rows with no partner; LEFT JOIN keeps them.</li>
+            <li>After GROUP BY, each SELECT column is <strong>grouped or aggregated</strong>.</li>
+            <li><strong>WHERE</strong> filters rows; <strong>HAVING</strong> filters groups.</li>
+            <li><code>LIKE N'%Potter%'</code> · <code>BETWEEN 10 AND 15</code> · <code>ORDER BY … DESC</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="slide">
+      <div class="kicker">Part 2 · Practice · Question 5 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q5</span>Which table can be created <u>first</u> in an empty ClassDemo database without an error?</h2>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>Orders</span></div>
+        <div class="opt"><span class="l">B</span><span>OrderBooks</span></div>
+        <div class="opt correct"><span class="l">C</span><span>Customers</span></div>
+        <div class="opt"><span class="l">D</span><span>Payments</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> Customers references nothing (level 1). Orders needs Customers, Payments needs Orders, OrderBooks needs Orders and Books. Create any of those first and you get <strong>Msg 1767</strong>: the foreign key references an invalid table.</div>
+    </section>
+
+    <!-- Q6 -->
+    <section class="slide">
+      <div class="kicker">Part 2 · Practice · Question 6 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q6</span>Customer 3 has orders. What happens when you run this?</h2>
+      <pre class="code"><span class="kw">DELETE FROM</span> Customers <span class="kw">WHERE</span> CustomerID = 3;</pre>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>The customer and all of their orders are deleted</span></div>
+        <div class="opt correct"><span class="l">B</span><span>It is refused with Msg 547 (REFERENCE constraint); nothing is deleted</span></div>
+        <div class="opt"><span class="l">C</span><span>The customer is deleted and their orders get CustomerID = NULL</span></div>
+        <div class="opt"><span class="l">D</span><span>Every customer is deleted</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer B.</strong> FK_Orders_Customers protects the order history: a parent with children cannot go. (D would happen only with <em>no</em> WHERE.) Real stores mark the customer inactive with an UPDATE instead.</div>
+    </section>
+
+    <!-- Q7 -->
+    <section class="slide">
+      <div class="kicker">Part 2 · Practice · Question 7 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q7</span>"Show each payment with the customer's email." How many JOINs does the query need?</h2>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>None: Payments has the email</span></div>
+        <div class="opt"><span class="l">B</span><span>1: Payments JOIN Customers</span></div>
+        <div class="opt correct"><span class="l">C</span><span>2: Payments → Orders → Customers</span></div>
+        <div class="opt"><span class="l">D</span><span>3: through OrderBooks as well</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> Payments has no CustomerID; it only has OrderID. Trace the ERD: Payments → Orders (OrderID), Orders → Customers (CustomerID). Two lines crossed = two JOINs. OrderBooks isn't on the path.</div>
+    </section>
+
+    <!-- Q8 -->
+    <section class="slide">
+      <div class="kicker">Part 2 · Practice · Question 8 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q8</span>Why does this query fail?</h2>
+      <pre class="code"><span class="kw">SELECT</span> PaymentMethod, Amount
+<span class="kw">FROM</span> Payments
+<span class="kw">GROUP BY</span> PaymentMethod;</pre>
+      <div class="mcq one">
+        <div class="opt"><span class="l">A</span><span>GROUP BY must always be used together with HAVING</span></div>
+        <div class="opt"><span class="l">B</span><span>PaymentMethod is text, and you cannot group by text</span></div>
+        <div class="opt"><span class="l">C</span><span>There is no WHERE clause</span></div>
+        <div class="opt correct"><span class="l">D</span><span>Amount is neither in GROUP BY nor inside an aggregate such as SUM(Amount)</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer D</strong> (Msg 8120). The Credit Card pile holds three amounts, and one cell can't hold three numbers. Say how to summarize it: <code>SUM(Amount)</code>, <code>COUNT(*)</code>, <code>AVG</code>, <code>MAX</code>…</div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- PART 3 · API                                        -->
+    <!-- ================================================== -->
+    <section class="slide divider">
+      <div class="kicker">Part 3 · Week 5</div>
+      <h2 class="title">Node.js + Express: the Bookstore API</h2>
+      <p class="subtitle">HTTP · JSON · REST · Status codes · Express · async/await · Security · Errors</p>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 3 · Recap</div>
+      <h2 class="title">HTTP, REST and Status Codes</h2>
+      <div class="grid two">
+        <div>
+          <table class="tbl" data-build>
+            <tr><th>Method + path</th><th>SQL behind it</th></tr>
+            <tr><td><strong>GET</strong> /books</td><td>SELECT … FROM Books</td></tr>
+            <tr><td><strong>GET</strong> /books/8</td><td>… WHERE BookID = 8</td></tr>
+            <tr><td><strong>POST</strong> /books</td><td>INSERT INTO Books</td></tr>
+            <tr><td><strong>PUT</strong> /books/8</td><td>UPDATE … WHERE BookID = 8</td></tr>
+            <tr><td><strong>DELETE</strong> /books/8</td><td>DELETE … WHERE BookID = 8</td></tr>
+            <tr><td><strong>GET</strong> /customers/3/orders</td><td>JOIN … WHERE CustomerID = 3</td></tr>
+          </table>
+          <p class="small" data-build>Plural nouns in the URL, verbs in the method. <strong>Stateless</strong>: each request carries everything. A GET never changes data.</p>
+        </div>
+        <div>
+          <table class="tbl" data-build>
+            <tr><th>Code</th><th>When</th></tr>
+            <tr><td><strong>200</strong> OK</td><td>GET worked; successful PUT/DELETE</td></tr>
+            <tr><td><strong>201</strong> Created</td><td>POST inserted a row</td></tr>
+            <tr><td><strong>400</strong> Bad Request</td><td>Missing title, negative price</td></tr>
+            <tr><td><strong>404</strong> Not Found</td><td>GET /books/999</td></tr>
+            <tr><td><strong>409</strong> Conflict</td><td>Duplicate ISBN; book still in orders</td></tr>
+            <tr><td><strong>500</strong> Server Error</td><td>DB offline, a bug</td></tr>
+          </table>
+          <p class="small" data-build><strong>2xx</strong> success · <strong>4xx</strong> fix the request · <strong>5xx</strong> fix the server</p>
+        </div>
+      </div>
+      <div class="callout" data-build><strong>JSON:</strong> a row → an object <code>{ }</code>, a result set → a list <code>[ ]</code>, NULL → <code>null</code>, BIT → <code>true/false</code>. JSON can nest a book's Authors list; a table can't.</div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 3 · Recap</div>
+      <h2 class="title">Express and the bookstore-api Code</h2>
+      <div class="grid two">
+<pre class="code" style="font-size:.78rem"><span class="kw">import</span> express <span class="kw">from</span> <span class="str">"express"</span>;  <span class="cm">// needs "type": "module"</span>
+<span class="kw">const</span> app = express();
+app.use(express.json());   <span class="cm">// JSON body → req.body</span>
+
+app.get(<span class="str">"/books/:id"</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">const</span> id = parseInt(req.params.id);  <span class="cm">// "8" → 8</span>
+  <span class="kw">const</span> result = <span class="kw">await</span> pool.request()
+    .input(<span class="str">"bookId"</span>, sql.Int, id)
+    .query(<span class="str">"SELECT … WHERE BookID = @bookId"</span>);
+  <span class="kw">if</span> (result.recordset.length === 0)
+    <span class="kw">return</span> res.status(404).json({ error: <span class="str">"Book not found"</span> });
+  res.status(200).json(result.recordset[0]);
+});
+app.listen(4000);</pre>
+        <div class="card" data-build>
+          <h3>What each piece does</h3>
+          <ul>
+            <li><strong>Node.js</strong> runs JS on a server; <strong>npm</strong> installs packages from package.json.</li>
+            <li><strong>req</strong> = the request (params, query, body); <strong>res</strong> = the reply.</li>
+            <li><strong>await</strong> waits for SQL Server without freezing Node; it needs an <strong>async</strong> function. Forget it and you get a Promise, not rows.</li>
+            <li><strong>return</strong> stops the function so it can't reply twice.</li>
+            <li><strong>server.js</strong> mounts routers · <strong>routes/</strong> map URL → function · <strong>controllers/</strong> validate, run SQL, pick the status · <strong>db/config.js</strong> holds one connection pool.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">Part 3 · Recap</div>
+      <h2 class="title">Safe by Default</h2>
+      <div class="grid three">
+        <div class="card accent-red" data-build>
+          <h3>SQL injection</h3>
+          <p>Never <code>${req.params.id}</code> inside the SQL string. <code>/books/1; DELETE FROM Payments</code> would run both statements.</p>
+          <p>Always <code>.input("bookId", sql.Int, id)</code> + <code>@bookId</code>: value and SQL travel separately.</p>
+        </div>
+        <div class="card accent-amber" data-build>
+          <h3>Secrets &amp; privilege</h3>
+          <p><code>.env</code> holds the DB password and is <strong>never committed</strong>; only <code>.env.example</code> is.</p>
+          <p>The API's login can read/write rows but not DROP tables: <strong>least privilege</strong>.</p>
+        </div>
+        <div class="card accent-green" data-build>
+          <h3>Errors → status codes</h3>
+          <p>Joi validation fails → <strong>400</strong> · Msg 2627 / 547 → <strong>409</strong> · 0 rows affected → <strong>404</strong> · anything else in catch → <strong>500</strong>.</p>
+          <p>Log details on the server; send one plain sentence.</p>
+        </div>
+      </div>
+      <div class="callout amber" data-build><strong>Order matters:</strong> the 404 catch-all goes <em>after</em> every router, and <code>/stats</code> goes before <code>/:id</code>, or "stats" is read as an ID. <strong>PUT</strong> with <code>COALESCE(@price, Price)</code> changes only the fields you send.</div>
+    </section>
+
+    <!-- Q9 -->
+    <section class="slide">
+      <div class="kicker">Part 3 · Practice · Question 9 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q9</span>What is wrong with the endpoint <code>GET /deleteBook?id=4</code>?</h2>
+      <div class="mcq one">
+        <div class="opt"><span class="l">A</span><span>Nothing; it is a valid REST endpoint</span></div>
+        <div class="opt"><span class="l">B</span><span>The ID should be in the body, not the URL</span></div>
+        <div class="opt correct"><span class="l">C</span><span>The verb is in the URL, and a GET must never change data; it should be <code>DELETE /books/4</code></span></div>
+        <div class="opt"><span class="l">D</span><span>It should be <code>POST /books/delete/4</code></span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> In REST, nouns go in the URL and verbs in the method. Browsers and search engines repeat GETs freely, so a GET that deletes is a disaster waiting to happen.</div>
+    </section>
+
+    <!-- Q10 -->
+    <section class="slide">
+      <div class="kicker">Part 3 · Practice · Question 10 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q10</span>A client sends <code>POST /books</code> with body <code>{ "title": "X" }</code>. Joi requires title (2+ characters), isbn and price. Which status code comes back?</h2>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>201 Created</span></div>
+        <div class="opt correct"><span class="l">B</span><span>400 Bad Request</span></div>
+        <div class="opt"><span class="l">C</span><span>409 Conflict</span></div>
+        <div class="opt"><span class="l">D</span><span>500 Internal Server Error</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer B.</strong> The client's data is wrong, so it's a 4xx, and validation runs <strong>before</strong> any SQL. 409 is for data that clashes with existing rows (duplicate ISBN); 500 is when the server itself fails.</div>
+    </section>
+
+    <!-- Q11 -->
+    <section class="slide">
+      <div class="kicker">Part 3 · Practice · Question 11 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q11</span>A controller forgets <code>await</code>. What does the client receive?</h2>
+      <pre class="code"><span class="kw">const</span> result = pool.request().query(<span class="str">"SELECT * FROM Books"</span>);
+res.json(result.recordset);</pre>
+      <div class="mcq">
+        <div class="opt"><span class="l">A</span><span>All the books, just a little slower</span></div>
+        <div class="opt"><span class="l">B</span><span>A 404 Not Found</span></div>
+        <div class="opt correct"><span class="l">C</span><span>An empty reply: <code>result</code> is still a Promise, so <code>recordset</code> is undefined</span></div>
+        <div class="opt"><span class="l">D</span><span>Node freezes until SQL Server answers</span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> The query has only <em>started</em>; the Promise is an IOU. <code>await</code> makes this request wait for the real rows, while Node keeps serving other requests. And a function that uses await must be <code>async</code>.</div>
+    </section>
+
+    <!-- Q12 -->
+    <section class="slide">
+      <div class="kicker">Part 3 · Practice · Question 12 of 12</div>
+      <h2 class="title qtitle"><span class="qnum">Q12</span>Which line is safe against SQL injection?</h2>
+      <div class="mcq one">
+        <div class="opt"><span class="l">A</span><span><code>.query(`SELECT * FROM Books WHERE BookID = ${req.params.id}`)</code></span></div>
+        <div class="opt"><span class="l">B</span><span><code>.query("SELECT * FROM Books WHERE BookID = " + req.params.id)</code></span></div>
+        <div class="opt correct"><span class="l">C</span><span><code>.input("bookId", sql.Int, bookId).query("SELECT * FROM Books WHERE BookID = @bookId")</code></span></div>
+        <div class="opt"><span class="l">D</span><span><code>.query("SELECT * FROM Books WHERE BookID = '" + req.params.id + "'")</code></span></div>
+      </div>
+      <div class="callout green reveal" data-build><strong>Answer C.</strong> A, B and D all glue the visitor's text into the SQL string, so <code>1; DELETE FROM Payments</code> would run. With <code>.input()</code> the value travels separately as a typed Int and is never read as code.</div>
+    </section>
+
+    <!-- ================================================== -->
+    <!-- WRAP-UP                                             -->
+    <!-- ================================================== -->
+    <section class="slide">
+      <div class="kicker">Final Review · Wrap-Up</div>
+      <h2 class="title">Your Study Plan</h2>
+      <div class="grid three">
+        <a class="card accent-blue" href="Final%20Cheat%20Sheet.html" style="text-decoration:none; color:inherit" data-build>
+          <h3>1 · Read the cheat sheet</h3>
+          <p>Every fact from today on a few printable pages. Print it and mark what you're unsure about.</p>
+        </a>
+        <a class="card accent-amber" href="Sample%20Final%20Exam.html" style="text-decoration:none; color:inherit" data-build>
+          <h3>2 · Take the sample exam</h3>
+          <p>Answer every question <strong>before</strong> you check it. Each answer explains why.</p>
+        </a>
+        <div class="card accent-green" data-build>
+          <h3>3 · Go back to the decks</h3>
+          <p>For each one you got wrong, open the matching week's deck (press <strong>M</strong> for the slide menu) and re-read that slide.</p>
+        </div>
+      </div>
+      <div class="callout green" data-build><strong>The one-line summary of three weeks:</strong> the ERD decides the tables, the constraints make the database refuse bad data, and the API is the only door to it: safe, RESTful, and honest with its status codes.</div>
+    </section>
+
+  </div>
+
+  <div class="footer">
+    <div class="controls">
+      <button id="prev" type="button" class="nav-btn ghost" aria-label="Previous">◀ Prev</button>
+      <button id="next" type="button" class="nav-btn" aria-label="Next">Next ▶</button>
+    </div>
+    <div class="stepdots" id="stepdots" title="Reveal steps on this slide"></div>
+    <div class="progress"><div id="bar" class="bar"></div></div>
+    <div class="counter" id="counter">1 / 1</div>
+    <button id="fs" type="button" class="nav-btn ghost" aria-label="Fullscreen" title="Fullscreen (F)">⛶</button>
+  </div>
+</div>
+
+<script src="deck.js"></script>
+</body>
+</html>

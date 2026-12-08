@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>MIS 276 – Final Exam Cheat Sheet (Weeks 3–5)</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  body { font-size: 15px; background: var(--bg-soft); }
+  .sheet { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .sheet header { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.4rem 1.75rem; position: relative; overflow: hidden; box-shadow: var(--shadow); }
+  .sheet header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--blue-900), var(--blue-600), #63b3ed); }
+  .sheet h1 { font-size: 2.1rem; margin: .2rem 0 .3rem; font-weight: 800; }
+  .sheet header p { margin: .2rem 0; color: var(--muted); }
+  .toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+  .toolbar a, .toolbar button { font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; padding: .4rem .9rem; border-radius: 9px; background: var(--blue-900); color: #fff; border: none; }
+  .toolbar a.ghost { background: var(--bg-soft); color: var(--blue-900); border: 1px solid var(--border); }
+
+  .part { margin-top: 1.75rem; }
+  .part > h2 { display: flex; align-items: baseline; gap: .7rem; font-size: 1.55rem; color: var(--blue-900); margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 3px solid var(--blue-600); }
+  .part > h2 .wk { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--blue-600); padding: .2rem .6rem; border-radius: 999px; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: .85rem 1rem; break-inside: avoid; }
+  .box.full { grid-column: 1 / -1; }
+  .box h3 { margin: 0 0 .45rem; font-size: 1.05rem; color: var(--blue-900); }
+  .box p, .box li { margin: .2rem 0; line-height: 1.45; color: var(--ink-2); }
+  .box ul { margin: .2rem 0; padding-left: 1.15rem; }
+  .box code, .tbl code { font-family: Consolas, 'Courier New', monospace; font-size: .9em; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 4px; padding: 0 .25rem; }
+  .box pre.code { font-size: .8rem; padding: .6rem .8rem; margin-top: .4rem; line-height: 1.4; }
+  .box table.tbl { font-size: .86rem; margin-top: .35rem; }
+  .box table.tbl th, .box table.tbl td { padding: .32rem .55rem; vertical-align: top; }
+  .rule { background: var(--amber-100); border-left: 4px solid var(--amber); border-radius: 8px; padding: .45rem .7rem; margin-top: .5rem; font-size: .92rem; }
+  .rule.red { background: var(--red-100); border-color: var(--red); }
+  .rule.green { background: var(--green-100); border-color: var(--green); }
+  .erd { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .4rem; }
+  .erd .etable { font-size: .76rem; }
+  .erd .etable .erow { padding: .18rem .5rem; }
+  .erd .etable .ehead { padding: .25rem .5rem; }
+  .erd .etable.bridge { border-color: var(--purple); }
+  .erd .etable.bridge .ehead { background: var(--purple); }
+  .meth { display: inline-block; min-width: 3.6rem; font-weight: 800; font-family: Consolas, monospace; }
+  .m-get { color: var(--green); } .m-post { color: var(--blue-600); } .m-put { color: var(--amber); } .m-del { color: var(--red); }
+  footer.end { margin-top: 2rem; color: var(--muted); font-size: .9rem; text-align: center; }
+
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } .erd { grid-template-columns: 1fr 1fr; } }
+  @media print {
+    @page { size: A4; margin: 11mm; }
+    body { background: #fff; font-size: 10.5px; }
+    .sheet { padding: 0; max-width: none; }
+    .sheet header { box-shadow: none; padding: .6rem 1rem; }
+    .sheet h1 { font-size: 1.6rem; }
+    .toolbar { display: none; }
+    .part { margin-top: .9rem; break-before: auto; }
+    .part.newpage { break-before: page; }
+    .part > h2 { font-size: 1.2rem; margin-bottom: .45rem; }
+    .cols { gap: .5rem; }
+    .box { padding: .45rem .6rem; border-radius: 8px; }
+    .box pre.code { font-size: .74rem; padding: .35rem .5rem; }
+    .box table.tbl { font-size: .8rem; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="kicker">MIS 276 · Final Exam Study Guide</div>
+    <h1>Cheat Sheet: Data Modeling, SQL &amp; the API</h1>
+    <p>Everything from Weeks 3, 4 and 5 that the final exam can ask about, on a few printable pages. Every example uses the bookstore database (<code>ClassDemo</code>) and the <code>bookstore-api</code> project from class.</p>
+    <p><strong>Exam format:</strong> multiple choice. Read every option before you answer, and watch for the word <strong>NOT</strong>.</p>
+    <div class="toolbar">
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="ghost" href="Final%20Review.html">Review deck</a>
+      <a class="ghost" href="Sample%20Final%20Exam.html">Sample exam</a>
+      <a class="ghost" href="../index.html">Course home</a>
+    </div>
+  </header>
+
+  <!-- ============================== PART 1 ============================== -->
+  <section class="part">
+    <h2><span class="wk">Week 3</span> Data Modeling &amp; the ERD</h2>
+    <div class="cols">
+
+      <div class="box">
+        <h3>Vocabulary</h3>
+        <table class="tbl">
+          <tr><th>ERD word</th><th>Database word</th><th>Bookstore example</th></tr>
+          <tr><td>Entity</td><td>Table</td><td>Books</td></tr>
+          <tr><td>Attribute</td><td>Column (has a data type)</td><td>Title, Price, Stock</td></tr>
+          <tr><td>Record / instance</td><td>Row</td><td>the book <em>1984</em>, 12.99</td></tr>
+          <tr><td>Primary key (PK)</td><td>Uniquely identifies each row, forever</td><td>BookID</td></tr>
+          <tr><td>Foreign key (FK)</td><td>A column holding another table's PK</td><td>Orders.CustomerID</td></tr>
+        </table>
+        <div class="rule">A PK must be <strong>unique and stable</strong>: never reused, never changed. That is why we invent an ID instead of using Title, Email or ISBN.</div>
+      </div>
+
+      <div class="box">
+        <h3>The three relationship types</h3>
+        <table class="tbl">
+          <tr><th>Type</th><th>Example</th><th>How it is built</th></tr>
+          <tr><td><strong>1 : N</strong></td><td>Customer places many Orders</td><td>FK on the <strong>many</strong> side (Orders.CustomerID). Crow's foot on the many end.</td></tr>
+          <tr><td><strong>M : N</strong></td><td>Orders ↔ Books, Books ↔ Authors</td><td>A <strong>bridge table</strong> with two FKs (OrderBooks, Author_Book)</td></tr>
+          <tr><td><strong>1 : 1</strong></td><td>Order ↔ Invoice</td><td>Rare; often merged into one table</td></tr>
+        </table>
+        <p style="margin-top:.45rem"><strong>Two-question test</strong> for a pair A–B: "Can one A have many Bs?" and "Can one B have many As?"<br/>One yes → 1:N &nbsp;·&nbsp; two yeses → M:N (bridge) &nbsp;·&nbsp; two nos → maybe the same table.</p>
+        <div class="rule">Cardinality encodes a <strong>business rule</strong>. Product ↔ Category is 1:N if a product has one category, M:N if it can have several.</div>
+      </div>
+
+      <div class="box">
+        <h3>Bridge tables (junction / associative)</h3>
+        <ul>
+          <li>Every M:N becomes a bridge: <strong>two FKs</strong> plus any facts about the <em>pair</em>.</li>
+          <li>OrderBooks: OrderID, BookID, <strong>Quantity</strong>, <strong>UnitPrice</strong></li>
+          <li>Author_Book: BookId, AuthorId, <strong>isMain</strong> (who goes first on the cover)</li>
+          <li>Student ↔ Course → bridge Enrollments, which carries the <strong>Grade</strong>.</li>
+          <li>Never store a comma-list like <code>BookIDs = "1,2,3"</code>: you can't count it, can't enforce it, and there's nowhere to put the quantity.</li>
+        </ul>
+        <div class="rule"><strong>UnitPrice lives on OrderBooks</strong> because Books.Price is today's price. The bridge keeps the price at the moment of sale, so raising a price never rewrites old revenue.</div>
+      </div>
+
+      <div class="box">
+        <h3>Normalization: every fact in exactly one place</h3>
+        <ul>
+          <li><strong>Smell test:</strong> the same fact is typed in more than one row (John's email on every order).</li>
+          <li><strong>Problem:</strong> update it in one row and miss another → two "truths" (update anomaly).</li>
+          <li><strong>Fix:</strong> extract it into its own table (Customers) and point at it with a FK.</li>
+          <li><strong>Trade-off:</strong> more tables means more JOINs. Normalize customer data, product data and anything users can edit.</li>
+        </ul>
+        <h3 style="margin-top:.6rem">The 5-step ERD method</h3>
+        <p>1 Hunt the nouns (entities) → 2 Attributes, keys &amp; types → 3 Relationships (1:N or M:N, add bridges) → 4 Normalize → 5 Draw it (dbdiagram.io, export SQL)</p>
+        <p class="small">Not every noun is an entity: "Stock" is an attribute of Books; "Account" is part of Customer.</p>
+      </div>
+
+      <div class="box">
+        <h3>Schema best practices</h3>
+        <ul>
+          <li>Every table gets a <strong>primary key</strong> (auto-incrementing integer).</li>
+          <li><strong>Unique ≠ primary key:</strong> Email and ISBN get a UNIQUE constraint; the PK stays a plain integer.</li>
+          <li><strong>Foreign keys enforced</strong> as constraints: integrity by law, not by hope.</li>
+          <li><strong>Index what you search</strong> (email at login, title search). PKs are indexed automatically.</li>
+          <li><strong>DECIMAL for money</strong>, never FLOAT. NOT NULL where a value must exist. Defaults like Status = 'Pending'. CHECK Quantity &gt; 0.</li>
+          <li>Naming: plural tables (Books), keys as <code>TableNameID</code>, no spaces.</li>
+        </ul>
+        <div class="rule red"><strong>Passwords:</strong> never plain text. Store a one-way <strong>hash</strong> (bcrypt) in Users, and nowhere else.</div>
+      </div>
+
+      <div class="box">
+        <h3>Classic flaws to spot in a proposed table</h3>
+        <ul>
+          <li>No primary key declared</li>
+          <li>Customer name/email repeated on every order (not normalized)</li>
+          <li>A comma-list column (a hidden M:N needing a bridge)</li>
+          <li>Money stored as <code>float</code></li>
+          <li>A password on the wrong table, or not hashed</li>
+          <li>Address copied onto every order (should be an Addresses table the order points at)</li>
+        </ul>
+        <div class="rule green">The database should <strong>defend itself</strong>: assume every app that touches it will someday have a bug.</div>
+      </div>
+
+      <div class="box full">
+        <h3>The bookstore ERD: 5 entities + 2 bridges = 7 tables, 6 relationships</h3>
+        <div class="erd">
+          <div class="etable"><div class="ehead">Customers</div>
+            <div class="erow"><span class="key pk">PK</span>CustomerID</div>
+            <div class="erow">FirstName, LastName</div>
+            <div class="erow"><span class="key uq">UQ</span>Email</div>
+            <div class="erow">Phone, Address, City, Country</div></div>
+          <div class="etable"><div class="ehead">Orders</div>
+            <div class="erow"><span class="key pk">PK</span>OrderID</div>
+            <div class="erow"><span class="key fk">FK</span>CustomerID</div>
+            <div class="erow">OrderDate, TotalAmount</div>
+            <div class="erow">Status ('Pending')</div></div>
+          <div class="etable"><div class="ehead">Payments</div>
+            <div class="erow"><span class="key pk">PK</span>PaymentID</div>
+            <div class="erow"><span class="key fk">FK</span>OrderID</div>
+            <div class="erow">Amount, PaymentMethod</div>
+            <div class="erow">TransactionReference</div></div>
+          <div class="etable bridge"><div class="ehead">OrderBooks (bridge)</div>
+            <div class="erow"><span class="key pk">PK</span>OrderBookID</div>
+            <div class="erow"><span class="key fk">FK</span>OrderID, BookID</div>
+            <div class="erow">Quantity (&gt; 0)</div>
+            <div class="erow">UnitPrice</div></div>
+          <div class="etable"><div class="ehead">Books</div>
+            <div class="erow"><span class="key pk">PK</span>BookID</div>
+            <div class="erow">Title, <span class="key uq">UQ</span>ISBN</div>
+            <div class="erow">Genre, Price, Stock</div>
+            <div class="erow">PublishDate, Description</div></div>
+          <div class="etable bridge"><div class="ehead">Author_Book (bridge)</div>
+            <div class="erow"><span class="key pk">PK</span>Author_BookID</div>
+            <div class="erow"><span class="key fk">FK</span>BookId, AuthorId</div>
+            <div class="erow">isMain (BIT)</div></div>
+          <div class="etable"><div class="ehead">Authors</div>
+            <div class="erow"><span class="key pk">PK</span>AuthorID</div>
+            <div class="erow">FirstName, LastName</div>
+            <div class="erow">Bio, BirthDate, Nationality</div></div>
+          <div class="box" style="background:var(--bg-soft); padding:.5rem .65rem">
+            <p><strong>Relationships</strong></p>
+            <p>Customers 1:N Orders</p>
+            <p>Orders 1:N Payments</p>
+            <p>Orders M:N Books (via OrderBooks)</p>
+            <p>Books M:N Authors (via Author_Book)</p></div>
+        </div>
+        <p class="small" style="margin-top:.4rem">Orders → Payments is 1:N because an order can have several payment attempts (failed, retried).</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== PART 2 ============================== -->
+  <section class="part newpage">
+    <h2><span class="wk">Week 4</span> MSSQL: From ERD to a Live Database</h2>
+    <div class="cols">
+
+      <div class="box">
+        <h3>Three kinds of SQL sentence</h3>
+        <table class="tbl">
+          <tr><th>Job</th><th>Statements</th><th>Analogy</th></tr>
+          <tr><td>Define structure</td><td><code>CREATE · ALTER · DROP</code></td><td>Build the shelves</td></tr>
+          <tr><td>Change data</td><td><code>INSERT · UPDATE · DELETE</code></td><td>Stock and sell</td></tr>
+          <tr><td>Ask</td><td><code>SELECT</code></td><td>Get answers (changes nothing)</td></tr>
+        </table>
+        <p style="margin-top:.45rem"><strong>SQL Server</strong> = the engine (stores data, runs SQL, no screen). <strong>SSMS</strong> = the window you type in. <strong>ClassDemo</strong> = the database holding the 7 tables. Press <strong>F5</strong> to run.</p>
+        <div class="rule">Beginner mistake #1: running your script in <code>master</code>. Check the database dropdown, or run <code>USE ClassDemo;</code></div>
+      </div>
+
+      <div class="box">
+        <h3>Every ERD mark has a SQL keyword</h3>
+        <table class="tbl">
+          <tr><th>On the ERD</th><th>In SQL</th></tr>
+          <tr><td>Entity (box)</td><td><code>CREATE TABLE</code></td></tr>
+          <tr><td>PK, auto-numbered</td><td><code>INT IDENTITY(1,1) PRIMARY KEY</code> (start 1, step 1)</td></tr>
+          <tr><td>Must have a value</td><td><code>NOT NULL</code></td></tr>
+          <tr><td>No duplicates</td><td><code>UNIQUE</code> (ISBN, Email)</td></tr>
+          <tr><td>Default value</td><td><code>DEFAULT 'Pending'</code>, <code>DEFAULT GETDATE()</code></td></tr>
+          <tr><td>Relationship line</td><td><code>FOREIGN KEY (col) REFERENCES Parent(col)</code></td></tr>
+          <tr><td>Business rule</td><td><code>CHECK (Quantity &gt; 0)</code></td></tr>
+        </table>
+      </div>
+
+      <div class="box">
+        <h3>Six data types cover a whole store</h3>
+        <table class="tbl">
+          <tr><th>Type</th><th>Use for</th><th>Example</th></tr>
+          <tr><td><code>INT</code></td><td>IDs, counts</td><td>BookID, Stock</td></tr>
+          <tr><td><code>DECIMAL(10,2)</code></td><td>Money, exact to the cent</td><td>Price, UnitPrice</td></tr>
+          <tr><td><code>NVARCHAR(n)</code></td><td>Short text, up to n chars</td><td>Title(255)</td></tr>
+          <tr><td><code>NVARCHAR(MAX)</code></td><td>Long text</td><td>Description, Bio</td></tr>
+          <tr><td><code>DATE / DATETIME</code></td><td>Day / day + time</td><td>PublishDate / OrderDate</td></tr>
+          <tr><td><code>BIT</code></td><td>Yes/no (1 or 0)</td><td>isMain</td></tr>
+        </table>
+        <p style="margin-top:.4rem"><strong>FLOAT</strong> stores approximations, so money sums drift. <strong>N</strong>VARCHAR = Unicode (Arabic, accents). Write text as <code>N'…'</code>.</p>
+      </div>
+
+      <div class="box">
+        <h3>CREATE TABLE with a foreign key</h3>
+<pre class="code"><span class="kw">CREATE TABLE</span> Orders (
+  OrderID     <span class="kw">INT IDENTITY</span>(1,1) <span class="kw">PRIMARY KEY</span>,
+  CustomerID  <span class="kw">INT NOT NULL</span>,
+  OrderDate   <span class="kw">DATETIME DEFAULT</span> GETDATE(),
+  TotalAmount <span class="kw">DECIMAL</span>(10,2) <span class="kw">NOT NULL</span>,
+  Status      <span class="kw">NVARCHAR</span>(50) <span class="kw">DEFAULT</span> <span class="str">'Pending'</span>,
+  <span class="kw">CONSTRAINT</span> FK_Orders_Customers
+    <span class="kw">FOREIGN KEY</span> (CustomerID)
+    <span class="kw">REFERENCES</span> Customers(CustomerID)
+);</pre>
+        <p class="small">Name FKs <code>FK_Child_Parent</code>. Both columns need the same data type. No comma after the last line.</p>
+      </div>
+
+      <div class="box">
+        <h3>Order matters: parents first</h3>
+        <table class="tbl">
+          <tr><th>Level</th><th>Tables</th></tr>
+          <tr><td>1 · reference nothing</td><td>Customers, Books, Authors</td></tr>
+          <tr><td>2 · reference level 1</td><td>Orders, Author_Book</td></tr>
+          <tr><td>3 · reference level 2</td><td>Payments, OrderBooks</td></tr>
+        </table>
+        <ul style="margin-top:.4rem">
+          <li><strong>Create</strong> and <strong>insert</strong> parents first, children after.</li>
+          <li><strong>Drop</strong> in reverse: child (Author_Book) before parent (Authors).</li>
+          <li>Alternative: create all tables, then add FKs at the end with <code>ALTER TABLE</code> (what sqlSchema.sql does).</li>
+          <li><code>ALTER TABLE Books ADD CoverUrl NVARCHAR(500) NULL;</code> existing rows get NULL. A new NOT NULL column needs a DEFAULT.</li>
+          <li><code>DROP TABLE</code> removes the table and every row. No undo.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>INSERT, UPDATE, DELETE</h3>
+<pre class="code"><span class="kw">INSERT INTO</span> Books (Title, ISBN, Price, Stock)
+<span class="kw">VALUES</span> (<span class="str">N'Dune'</span>, <span class="str">N'9780441013593'</span>, 17.99, 25);
+<span class="kw">SELECT</span> SCOPE_IDENTITY();   <span class="cm">-- the new ID just created</span>
+
+<span class="kw">UPDATE</span> Books <span class="kw">SET</span> Stock = Stock - 2 <span class="kw">WHERE</span> BookID = 2;
+<span class="kw">DELETE FROM</span> Books <span class="kw">WHERE</span> BookID = 9;</pre>
+        <ul>
+          <li>Always <strong>list the columns</strong>. Never type the IDENTITY column.</li>
+          <li>Apostrophe inside text: double it, <code>N'Sorcerer''s Stone'</code>. Backslash does not work.</li>
+          <li><strong>WHERE is your seatbelt:</strong> UPDATE/DELETE without WHERE hits <em>every</em> row, no warning, no undo. Write it as a SELECT first, and read "rows affected".</li>
+          <li>A refused insert still uses up an ID, so gaps in IDs are normal.</li>
+          <li>Real stores rarely delete customers: they mark them inactive with an UPDATE.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>SELECT: asking a question</h3>
+<pre class="code"><span class="kw">SELECT</span> Title, Genre, Price   <span class="cm">-- which columns</span>
+<span class="kw">FROM</span> Books                  <span class="cm">-- which table</span>
+<span class="kw">WHERE</span> Price &lt; 13            <span class="cm">-- which rows</span>
+<span class="kw">ORDER BY</span> Price;             <span class="cm">-- order (ASC default, DESC = biggest first)</span></pre>
+        <ul>
+          <li>Filters: <code>Genre = N'Horror'</code>, <code>Title LIKE N'%Potter%'</code> (% = any text), <code>Price BETWEEN 10 AND 15</code></li>
+          <li><code>SELECT TOP (3) … ORDER BY …</code> gives a top-3 list.</li>
+          <li><code>SELECT *</code> = every column: fine in SSMS, name columns in app code.</li>
+        </ul>
+        <p><strong>Clause order as written:</strong> SELECT → FROM → JOIN … ON → WHERE → GROUP BY → HAVING → ORDER BY</p>
+      </div>
+
+      <div class="box">
+        <h3>JOIN: follow the foreign key</h3>
+<pre class="code"><span class="kw">SELECT</span> o.OrderID, c.FirstName, o.TotalAmount
+<span class="kw">FROM</span> Orders o
+<span class="kw">JOIN</span> Customers c <span class="kw">ON</span> o.CustomerID = c.CustomerID;
+
+<span class="cm">-- across a bridge: one JOIN per ERD line = 2 JOINs</span>
+<span class="kw">SELECT</span> b.Title, a.LastName, ab.isMain
+<span class="kw">FROM</span> Books b
+<span class="kw">JOIN</span> Author_Book ab <span class="kw">ON</span> b.BookID = ab.BookId
+<span class="kw">JOIN</span> Authors a      <span class="kw">ON</span> ab.AuthorId = a.AuthorID;</pre>
+        <ul>
+          <li><strong>ON</strong> is the relationship line: FK = PK. <code>o</code>, <code>c</code> are aliases.</li>
+          <li>(Inner) JOIN drops rows with no partner. <strong>LEFT JOIN</strong> keeps every left row (empty columns on the right).</li>
+          <li>A book with 3 authors returns <strong>3 rows</strong>: one row per matching pair.</li>
+          <li>Payments → customer email needs <strong>2 JOINs</strong> (Payments → Orders → Customers): Payments has no CustomerID.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>GROUP BY: piles, then totals</h3>
+<pre class="code"><span class="kw">SELECT</span> PaymentMethod, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> Payments, <span class="kw">SUM</span>(Amount) <span class="kw">AS</span> Total
+<span class="kw">FROM</span> Payments
+<span class="kw">WHERE</span> OrderID &lt;= 8              <span class="cm">-- filters ROWS before grouping</span>
+<span class="kw">GROUP BY</span> PaymentMethod
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt;= 2;          <span class="cm">-- filters whole GROUPS after</span></pre>
+        <div class="rule"><strong>The one rule:</strong> every column in SELECT must be in GROUP BY <em>or</em> inside an aggregate. Otherwise → Msg 8120.</div>
+        <p style="margin-top:.4rem">Aggregates: <code>COUNT(*)</code> how many · <code>SUM</code> total · <code>AVG</code> average · <code>MIN/MAX</code> smallest/largest</p>
+        <p>Best sellers: <code>SUM(ob.Quantity * ob.UnitPrice) AS Revenue</code> from OrderBooks JOIN Books, GROUP BY title, ORDER BY Revenue DESC. Use UnitPrice (what was paid), not Books.Price.</p>
+      </div>
+
+      <div class="box">
+        <h3>Error messages you should recognise</h3>
+        <table class="tbl">
+          <tr><th>Msg</th><th>Meaning</th><th>Typical cause</th></tr>
+          <tr><td>1767</td><td>FK references invalid table</td><td>Child created before parent, or misspelled table</td></tr>
+          <tr><td>2714</td><td>Object already exists</td><td>Ran CREATE TABLE script twice</td></tr>
+          <tr><td>3726</td><td>Can't drop, referenced by FK</td><td>Dropped a parent before its child</td></tr>
+          <tr><td>2627</td><td>UNIQUE / PK violation</td><td>Duplicate ISBN or Email</td></tr>
+          <tr><td>547</td><td>FOREIGN KEY or CHECK conflict</td><td>Order for customer 999; Quantity 0; deleting a customer who has orders</td></tr>
+          <tr><td>8120</td><td>Column not in GROUP BY or aggregate</td><td>SELECT PaymentMethod, Amount … GROUP BY PaymentMethod</td></tr>
+          <tr><td>—</td><td>Invalid object name 'Books'</td><td>You are in master, not ClassDemo</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== PART 3 ============================== -->
+  <section class="part newpage">
+    <h2><span class="wk">Week 5</span> Node.js + Express: the Bookstore API</h2>
+    <div class="cols">
+
+      <div class="box">
+        <h3>Why an API? (the counter in front of the stockroom)</h3>
+        <p>If the storefront ran SQL itself:</p>
+        <ul>
+          <li>The <strong>database password ships</strong> to every visitor's browser.</li>
+          <li><strong>Anyone could type any SQL</strong> (e.g. <code>UPDATE Books SET Price = 0</code>).</li>
+          <li><strong>Every app repeats the rules</strong> (website, phone app, admin panel).</li>
+        </ul>
+        <p><strong>API</strong> (Application Programming Interface): a program that accepts a fixed set of requests, runs the SQL itself and returns only the answer.</p>
+        <p><strong>Storefront</strong> shows (speaks HTTP) → <strong>API</strong> decides (Node + Express, port 4000) → <strong>SQL Server</strong> remembers (enforces constraints). Only the API knows the password and the SQL.</p>
+      </div>
+
+      <div class="box">
+        <h3>HTTP: one request, one response</h3>
+<pre class="code"><span class="kw">POST</span> /books HTTP/1.1                 <span class="cm">← method + path</span>
+Content-Type: application/json      <span class="cm">← header</span>
+{ <span class="str">"title"</span>: <span class="str">"The Great Gatsby"</span>, <span class="str">"price"</span>: 13.99 }   <span class="cm">← body</span>
+
+HTTP/1.1 <span class="kw">201 Created</span>                <span class="cm">← status</span>
+{ <span class="str">"message"</span>: <span class="str">"Book created successfully"</span>, <span class="str">"BookID"</span>: 10 }</pre>
+        <p><strong>Method</strong> = the verb · <strong>Path</strong> = the noun (resource) · <strong>Body</strong> = data as JSON (GET has none) · <strong>Status</strong> = 3-digit verdict</p>
+        <h3 style="margin-top:.5rem">JSON from table rows</h3>
+        <p>Columns → keys · a row → an object <code>{ }</code> · a result set → a list <code>[ ]</code> · NULL → <code>null</code> · BIT → <code>true/false</code> · dates → text. JSON can <strong>nest</strong> (a book with an <code>Authors</code> list); a table cannot.</p>
+      </div>
+
+      <div class="box">
+        <h3>REST: nouns in the URL, verbs in the method</h3>
+        <table class="tbl">
+          <tr><th>Method</th><th>Path</th><th>CRUD</th><th>SQL</th></tr>
+          <tr><td><span class="meth m-get">GET</span></td><td>/books</td><td>Read all</td><td>SELECT</td></tr>
+          <tr><td><span class="meth m-get">GET</span></td><td>/books/8</td><td>Read one</td><td>SELECT … WHERE BookID = 8</td></tr>
+          <tr><td><span class="meth m-post">POST</span></td><td>/books</td><td>Create</td><td>INSERT</td></tr>
+          <tr><td><span class="meth m-put">PUT</span></td><td>/books/8</td><td>Update</td><td>UPDATE … WHERE</td></tr>
+          <tr><td><span class="meth m-del">DELETE</span></td><td>/books/8</td><td>Delete</td><td>DELETE … WHERE</td></tr>
+          <tr><td><span class="meth m-get">GET</span></td><td>/customers/3/orders</td><td>Nested</td><td>JOIN … WHERE CustomerID = 3</td></tr>
+        </table>
+        <ul style="margin-top:.4rem">
+          <li>Resources are <strong>plural nouns</strong>; an ID picks one row; a nested path follows a FK.</li>
+          <li>POST has <strong>no ID in the path</strong>: the database assigns it.</li>
+          <li><strong>Stateless:</strong> each request carries everything; the API remembers nothing between requests.</li>
+          <li><code>GET /deleteBook?id=4</code> is wrong twice: verb in the URL, and a GET must never change data. → <code>DELETE /books/4</code></li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Six status codes</h3>
+        <table class="tbl">
+          <tr><th>Code</th><th>Meaning</th><th>Bookstore example</th></tr>
+          <tr><td><strong>200</strong> OK</td><td>Worked, here's the data</td><td>GET /books, successful PUT/DELETE</td></tr>
+          <tr><td><strong>201</strong> Created</td><td>A new row exists</td><td>POST /books (reply has the new BookID)</td></tr>
+          <tr><td><strong>400</strong> Bad Request</td><td>Your data is wrong</td><td>Missing title, negative price (Joi)</td></tr>
+          <tr><td><strong>404</strong> Not Found</td><td>No such resource</td><td>GET /books/999, unknown path</td></tr>
+          <tr><td><strong>409</strong> Conflict</td><td>Clashes with existing data</td><td>Duplicate ISBN; deleting a book in orders</td></tr>
+          <tr><td><strong>500</strong> Server Error</td><td>The API itself failed</td><td>Database offline, a bug</td></tr>
+        </table>
+        <p style="margin-top:.4rem"><strong>2xx</strong> success · <strong>4xx</strong> client must change the request · <strong>5xx</strong> server must be fixed. Don't reply <code>200 {"error": …}</code>.</p>
+      </div>
+
+      <div class="box">
+        <h3>Node.js, npm, Express</h3>
+        <ul>
+          <li><strong>Node.js</strong>: JavaScript outside the browser (server, files, network, databases).</li>
+          <li><strong>npm</strong>: package manager. <code>npm init -y</code> creates <code>package.json</code>; <code>npm install express</code> adds a dependency.</li>
+          <li><code>"type": "module"</code> in package.json → lets you write <code>import express from "express"</code>.</li>
+          <li><code>node_modules/</code> = downloaded packages, never edited, never committed (.gitignore). <code>package-lock.json</code> = exact versions.</li>
+          <li><strong>Express</strong>: "when a GET for this path arrives, run this function".</li>
+        </ul>
+<pre class="code"><span class="kw">import</span> express <span class="kw">from</span> <span class="str">"express"</span>;
+<span class="kw">const</span> app = express();
+app.use(express.json());          <span class="cm">// JSON body → req.body</span>
+app.get(<span class="str">"/books/:id"</span>, (req, res) => {
+  <span class="kw">const</span> id = parseInt(req.params.id);   <span class="cm">// "8" arrives as text</span>
+  <span class="kw">const</span> book = books.find(b => b.BookID === id);
+  <span class="kw">if</span> (!book) <span class="kw">return</span> res.status(404).json({ error: <span class="str">"Book not found"</span> });
+  res.json(book);                 <span class="cm">// 200 by default</span>
+});
+app.listen(4000);</pre>
+        <p class="small"><code>req</code> = the request (params, query, body). <code>res</code> = how you answer. <code>return</code> stops a second reply. An in-memory array loses its data on restart.</p>
+      </div>
+
+      <div class="box">
+        <h3>async / await</h3>
+<pre class="code"><span class="kw">export const</span> listBooks = <span class="kw">async</span> (req, res) => {
+  <span class="kw">const</span> result = <span class="kw">await</span> pool.request().query(<span class="str">"SELECT * FROM Books"</span>);
+  res.json(result.recordset);
+};</pre>
+        <ul>
+          <li>Without <code>await</code>, <code>result</code> is a <strong>Promise</strong> (an IOU), so <code>recordset</code> is undefined → empty reply.</li>
+          <li><code>await</code> pauses <em>this</em> request; Node keeps serving others (the waiter analogy).</li>
+          <li>Any function using <code>await</code> must be declared <code>async</code>.</li>
+        </ul>
+        <h3 style="margin-top:.5rem">bookstore-api structure</h3>
+        <ul>
+          <li><code>server.js</code>: front door: middleware, mounts routers (<code>app.use("/books", booksRoutes)</code>), connects DB, listens.</li>
+          <li><code>routes/</code>: URL → function (<code>router.get("/:id", getBook)</code>).</li>
+          <li><code>controllers/</code>: one function per endpoint: validate, SQL, status, JSON.</li>
+          <li><code>db/config.js</code>: one <strong>connection pool</strong> (up to 10 open connections, reused).</li>
+          <li><code>.env</code>: secrets, <strong>never committed</strong>; only <code>.env.example</code> goes to Git.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Security: never glue input into SQL</h3>
+<pre class="code"><span class="cm">// DANGEROUS: SQL injection</span>
+.query(<span class="str">`SELECT * FROM Books WHERE BookID = ${req.params.id}`</span>)
+<span class="cm">// /books/1; DELETE FROM Payments  → both statements run</span>
+
+<span class="cm">// SAFE: typed parameter</span>
+pool.request()
+  .input(<span class="str">"bookId"</span>, sql.Int, bookId)
+  .query(<span class="str">"SELECT * FROM Books WHERE BookID = @bookId"</span>);</pre>
+        <ul>
+          <li>SQL text and value travel <strong>separately</strong>; the value is never read as code.</li>
+          <li><strong>Least privilege:</strong> the API's login (bookstore_app) has db_datareader + db_datawriter only: it can't DROP tables.</li>
+          <li>Log full errors with <code>console.error</code>; send the client one plain sentence.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>POST, PUT, DELETE in the controllers</h3>
+        <ul>
+          <li><strong>POST:</strong> 1 validate with <strong>Joi</strong> → 400 · 2 check duplicate ISBN → 409 · 3 <code>INSERT … OUTPUT INSERTED.BookID</code> → 201 with new ID.</li>
+          <li><strong>PUT</strong> changes only what you send: <code>SET Price = COALESCE(@price, Price)</code> keeps the current value for missing fields. <code>rowsAffected[0] === 0</code> → 404.</li>
+          <li><strong>DELETE</strong> a book that appears in orders → SQL error 547 → API answers <strong>409</strong>.</li>
+        </ul>
+        <table class="tbl">
+          <tr><th>SQL Server says</th><th>API answers</th></tr>
+          <tr><td>Msg 2627 duplicate (UNIQUE)</td><td>409 Conflict</td></tr>
+          <tr><td>Msg 547 FK / CHECK conflict</td><td>409 Conflict</td></tr>
+          <tr><td>0 rows affected</td><td>404 Not Found</td></tr>
+          <tr><td>Anything else caught</td><td>500 Server Error</td></tr>
+        </table>
+      </div>
+
+      <div class="box">
+        <h3>Three safety nets</h3>
+        <ul>
+          <li><strong>try / catch</strong> in every controller → 500 instead of a hanging request.</li>
+          <li><strong>404 catch-all</strong> <code>app.use("*", …)</code>, registered <em>after</em> every router.</li>
+          <li><strong>Error handler</strong> with four parameters <code>(err, req, res, next)</code>.</li>
+        </ul>
+        <div class="rule">Route order matters: <code>/stats</code> must come before <code>/:id</code>, or <code>GET /orders/stats</code> is treated as an order with ID "stats".</div>
+        <h3 style="margin-top:.5rem">Folding rows into one book</h3>
+        <p>GET /books/8 returns 3 rows from SQL (3 authors). The controller folds them into <strong>one</strong> book object with an <code>Authors</code> array. Paging (<code>?page=1&amp;limit=5</code>) counts books, not rows.</p>
+      </div>
+
+      <div class="box">
+        <h3>Testing with Postman &amp; common errors</h3>
+        <p>A browser only sends GET. <strong>Postman</strong> sends any method and body (Body → raw → JSON) and shows the status code. Use an environment variable <code>{{baseUrl}}</code>.</p>
+        <table class="tbl">
+          <tr><th>You see</th><th>Fix</th></tr>
+          <tr><td>Cannot use import statement outside a module</td><td><code>"type": "module"</code></td></tr>
+          <tr><td>Cannot find package 'express'</td><td><code>npm install</code></td></tr>
+          <tr><td>EADDRINUSE :::3000</td><td>Server already running elsewhere</td></tr>
+          <tr><td>Cannot GET /book</td><td>No matching route (spelling)</td></tr>
+          <tr><td>req.body is empty / can't destructure</td><td>Add <code>express.json()</code>; send raw JSON</td></tr>
+          <tr><td>Login failed for user</td><td>Wrong password in .env / SQL logins off</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="end">MIS 276 · E-Commerce · Final exam cheat sheet for Weeks 3–5. Practise with the <a href="Sample%20Final%20Exam.html">sample exam</a>.</footer>
+</div>
+</body>
+</html>
